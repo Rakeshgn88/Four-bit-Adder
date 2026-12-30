@@ -1,0 +1,22 @@
+module tb_four_bit_adder();
+    reg [3:0] A, B;
+    reg Cin;
+    wire [3:0] Sum;
+    wire Cout;
+    four_bit_adder uut (A, B, Cin, Sum, Cout);
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, tb_four_bit_adder);
+    end
+    initial begin
+        $monitor("Time=%0t ns | A=%b (%0d) | B=%b (%0d) | Cin=%b | Sum=%b (%0d) | Cout=%b",
+                 $time, A, A, B, B, Cin, Sum, Sum, Cout);
+        A = 4'b0001; B = 4'b0011; Cin = 0; #10;
+        A = 4'b0101; B = 4'b0110; Cin = 1; #10;
+        A = 4'b1111; B = 4'b1111; Cin = 0; #10;
+        A = 4'b0000; B = 4'b0000; Cin = 0; #10;
+        A = 4'b1111; B = 4'b1111; Cin = 1; #10;
+
+        $finish;
+    end
+endmodule
